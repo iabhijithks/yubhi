@@ -1,150 +1,292 @@
+
 .page {
-  --background: #fafafa;
-  --foreground: #fff;
+  width: 100%;
+}
 
-  --text-primary: #000;
-  --text-secondary: #666;
+.scrollTrack {
+  height: 300vh;
+  position: relative;
+}
 
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
+.scene {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  color: #f7f3df;
+}
 
+/* Landscape background */
+
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background-image: url("/images/grassland-day.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(9, 31, 30, 0.35),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+/* Navigation */
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 25px 4%;
   display: flex;
-  flex: 1;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
-}
-
-.main {
-  display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
   justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+  transition: opacity 150ms linear;
 }
 
-.intro {
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  background: none;
+  border: none;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.brandIcon {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.navigation button {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  transition: opacity 200ms ease;
+}
+
+.navigation button:hover {
+  opacity: 0.7;
+}
+
+/* Hero */
+
+.hero {
+  position: absolute;
+  top: 29%;
+  left: 6%;
+  transition: opacity 120ms linear;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.2px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+
+.hero p {
+  margin-top: 17px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.cursor {
+  margin-left: 8px;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Scroll indicator */
+
+.scrollIndicator {
+  position: absolute;
+  bottom: 38px;
+  left: 4%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 13px;
+  transition: opacity 120ms linear;
+}
+
+.mouseIcon {
+  width: 16px;
+  height: 25px;
+  border: 1.5px solid currentColor;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  padding-top: 5px;
+}
+
+.mouseIcon span {
+  width: 2px;
+  height: 5px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+.arrow {
+  font-size: 20px;
+}
+
+/* Floating menu */
+
+.menuPanel {
+  position: absolute;
+  left: 5.5%;
+  top: 50%;
+  transform-origin: center;
+  width: 300px;
+  padding: 32px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+
+  background: rgba(225, 239, 229, 0.42);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  color: #254c49;
+  box-shadow: 0 12px 40px rgba(20, 50, 40, 0.12);
+
+  transition:
+    opacity 150ms linear,
+    transform 150ms linear;
+}
+
+.menuPanel h2 {
+  font-size: 21px;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.menuDescription {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.menuDivider {
+  height: 1px;
+  background: rgba(37, 76, 73, 0.2);
+  margin: 20px 0;
+}
+
+.menuLinks {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
+  gap: 18px;
   font-size: 14px;
 }
 
-.ctas a {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
+.keepExploring {
+  margin-top: 30px;
+  font-size: 13px;
+  color: #477e61;
+}
+
+.backHome {
+  margin-top: 22px;
+  padding: 8px 12px;
+  border: 1px solid rgba(37, 76, 73, 0.3);
+  border-radius: 20px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
+
+
+/* Theme toggle */
+
+.themeToggle {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+  font-size: 21px;
   cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  transition:
+    background 200ms ease,
+    transform 200ms ease;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.themeToggle:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: rotate(15deg);
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+/* Night theme */
+
+.night .overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(5, 12, 35, 0.32),
+    transparent 70%
+  );
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
+.night .menuPanel {
+  background: rgba(17, 30, 55, 0.65);
+  border-color: rgba(210, 225, 255, 0.2);
+  color: #e5eaff;
+  box-shadow: 0 12px 40px rgba(0, 0, 20, 0.25);
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
+.night .menuDivider {
+  background: rgba(220, 230, 255, 0.2);
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
-
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
-  }
+.night .keepExploring {
+  color: #b6d6b4;
 }
 
-.code {
-  font-family: var(--font-geist-mono);
-  font-size: 0.9em;
-  background: color-mix(in srgb, currentColor 8%, transparent);
-  padding: 0.1em 0.4em;
-  border-radius: 6px;
+.night .backHome {
+  border-color: rgba(220, 230, 255, 0.3);
 }
