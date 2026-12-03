@@ -197,13 +197,13 @@ export default function AnimatedLandscape({
 
       <div className={styles.dayLight} />
       <div className={styles.sunRays} />
-      
+
       <div className={styles.dappledLight}>
-  <span className={styles.lightPatch} />
-  <span className={styles.lightPatch} />
-  <span className={styles.lightPatch} />
-  <span className={styles.lightPatch} />
-</div>
+        <span className={styles.lightPatch} />
+        <span className={styles.lightPatch} />
+        <span className={styles.lightPatch} />
+        <span className={styles.lightPatch} />
+      </div>
 
 
 

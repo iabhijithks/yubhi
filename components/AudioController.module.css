@@ -1,0 +1,131 @@
+.audioControl {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  gap: 0;
+
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+
+  color: #f5f1e8;
+  transition: gap 300ms ease;
+}
+
+.playButton {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+
+  color: #f5f1e8;
+  background: rgba(255, 255, 255, 0.13);
+
+  cursor: pointer;
+  transition:
+    background 200ms ease,
+    transform 200ms ease;
+}
+
+.playIcon {
+  font-size: 14px;
+  line-height: 1;
+  transform: translateX(1px);
+}
+
+.pauseIcon {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.playButton:hover {
+  background: rgba(255, 255, 255, 0.23);
+  transform: scale(1.06);
+}
+
+.audioInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 7px;
+
+  width: 0;
+  min-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    width 300ms ease,
+    opacity 200ms ease;
+}
+
+.audioLabel {
+  display: block;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  opacity: 0.8;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+}
+
+.volumeSlider {
+  display: block;
+  box-sizing: border-box;
+  width: 136px;
+  height: 16px;
+  margin: 0;
+
+  accent-color: #d8eca0;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .audioControl {
+    right: 16px;
+    bottom: 16px;
+    padding: 10px 12px;
+  }
+}
+
+/* Reveal controls when hovering or keyboard-focusing the player */
+.audioControl:hover,
+.audioControl:focus-within {
+  gap: 13px;
+}
+
+.audioControl:hover .audioInfo,
+.audioControl:focus-within .audioInfo {
+  width: 136px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: none) {
+  .audioControl {
+    gap: 13px;
+  }
+
+  .audioInfo {
+    width: 136px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

@@ -1,11 +1,11 @@
-
 :root {
   /* Base colours */
   --color-text: #f5f1e8;
   --color-background: #101714;
 
   /* Typography */
-  --font-body: Arial, Helvetica, sans-serif;
+  --font-body: var(--font-dm-sans);
+  --font-ui: var(--font-geist-pixel-square);
 
   /* Transitions */
   --transition-theme: 800ms ease;

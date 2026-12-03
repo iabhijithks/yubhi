@@ -1,5 +1,30 @@
-
 import "./globals.css";
+import {
+  Pixelify_Sans,
+  DM_Sans,
+  DotGothic16,
+} from "next/font/google";
+import { GeistPixelSquare } from "geist/font/pixel/square";
+
+const pixelify = Pixelify_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-pixel",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const dotGothic = DotGothic16({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-dotgothic",
+  display: "swap",
+});
 
 export const metadata = {
   title: "Yūbhi — A Little World Between Day and Night",
@@ -7,10 +32,17 @@ export const metadata = {
     "A little world between day and night. A quiet digital space to pause, breathe and wander.",
 };
 
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html
+      lang="en"
+      className={`${pixelify.variable} ${dmSans.variable} ${GeistPixelSquare.variable} ${dotGothic.variable}`}
+    >
+      <body>
+        {children}
+      </body>
     </html>
   );
 }
+

@@ -38,6 +38,22 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+
+  opacity: var(--night-progress);
+
+  background:
+    radial-gradient(
+      ellipse 55% 55% at 78% 62%,
+      rgba(109, 170, 255, 0.09),
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 75% 65% at 18% 25%,
+      rgba(100, 139, 190, 0.035),
+      transparent 100%
+    );
+
+  mix-blend-mode: screen;
 }
 
 .dayLight {
@@ -48,16 +64,20 @@
   opacity: calc(1 - var(--night-progress));
 
   background:
-    radial-gradient(ellipse 48% 55% at 8% 20%,
-      rgba(255, 225, 160, 0.24),
-      rgba(255, 225, 160, 0.10) 40%,
-      transparent 100%),
-    radial-gradient(ellipse 65% 45% at 25% 55%,
-      rgba(255, 239, 195, 0.13),
-      transparent 100%);
+    radial-gradient(
+      ellipse 48% 55% at 8% 20%,
+      rgba(255, 225, 160, 0.20),
+      rgba(255, 225, 160, 0.08) 40%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 65% 45% at 25% 55%,
+      rgba(255, 239, 195, 0.10),
+      transparent 100%
+    );
 
   mix-blend-mode: screen;
-  animation: dayGlow 12s ease-in-out infinite alternate;
+  animation: dayGlow 18s ease-in-out infinite alternate;
 }
 
 @keyframes dayGlow {
@@ -66,7 +86,7 @@
   }
 
   to {
-    filter: brightness(1.18);
+    filter: brightness(1.06);
   }
 }
 
@@ -105,12 +125,10 @@
   position: absolute;
   display: block;
   border-radius: 50%;
-  background: radial-gradient(
-    ellipse,
-    rgba(255, 232, 160, 0.20) 0%,
-    rgba(255, 226, 145, 0.09) 42%,
-    transparent 75%
-  );
+  background: radial-gradient(ellipse,
+      rgba(255, 232, 160, 0.20) 0%,
+      rgba(255, 226, 145, 0.09) 42%,
+      transparent 75%);
   filter: blur(8px);
   animation: dappleShift 13s ease-in-out infinite alternate;
 }
@@ -327,7 +345,9 @@
 }
 
 @keyframes dragonflyHover {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0;
     transform: translate(0, 0);
   }
@@ -487,16 +507,46 @@
   }
 
   .dragonfly,
-.dragonfly .wing {
-  animation: none;
+  .dragonfly .wing {
+    animation: none;
+  }
+
+  .dragonfly {
+    opacity: 0;
+  }
+
+  .dappledLight .lightPatch {
+    animation: none;
+  }
+
 }
 
-.dragonfly {
-  opacity: 0;
+/* Swing animation */
+
+.swingLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
-.dappledLight .lightPatch {
-  animation: none;
+.swingObject {
+  position: absolute;
+  transform-origin: 50% 0%;
+  animation: swingMotion 4s ease-in-out infinite alternate;
 }
 
+@keyframes swingMotion {
+  0% {
+    transform: rotate(-1.2deg);
+  }
+
+  100% {
+    transform: rotate(1.2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swingObject {
+    animation: none;
+  }
 }
