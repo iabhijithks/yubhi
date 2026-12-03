@@ -1,7 +1,9 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
 import styles from "./page.module.css";
+import AnimatedLandscape from "@/components/AnimatedLandscape";
 
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
@@ -11,7 +13,7 @@ export default function Home() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [theme, setTheme] = useState("day");
 
-  // Track how far the user has scrolled through the experience.
+  // Track progress through the three-stage experience.
   useEffect(() => {
     function updateScrollProgress() {
       const height = window.innerHeight || 1;
@@ -34,11 +36,11 @@ export default function Home() {
     };
   }, []);
 
-  // Load the saved theme, or use the system preference.
+  // Load the saved starting theme.
   useEffect(() => {
     const savedTheme = localStorage.getItem("yubhi-theme");
 
-    if (savedTheme) {
+    if (savedTheme === "day" || savedTheme === "night") {
       setTheme(savedTheme);
     } else {
       const prefersDark = window.matchMedia(
@@ -49,7 +51,13 @@ export default function Home() {
     }
   }, []);
 
-  // Calculate visibility of the different interface stages.
+  // Scroll progress controls the reversible day/night transition.
+  const scrollBlend = clamp(scrollProgress / 2, 0, 1);
+
+  const nightProgress =
+    theme === "day" ? scrollBlend : 1 - scrollBlend;
+
+  // Control the visibility of the interface stages.
   const landingOpacity = 1 - clamp(scrollProgress / 0.8, 0, 1);
 
   const menuOpacity = clamp(
@@ -90,26 +98,18 @@ export default function Home() {
     <main className={styles.page}>
       <div className={styles.scrollTrack}>
         <section
-          className={`${styles.scene} ${theme === "night" ? styles.night : ""
-            }`}
+          className={`${styles.scene} ${
+            theme === "night" ? styles.night : ""
+          }`}
         >
-
-          {/* Background artwork */}
-          <div
-            className={styles.background}
-            style={{
-              backgroundImage:
-                theme === "day"
-                  ? 'url("/images/grassland-day.png")'
-                  : 'url("/images/grassland-night.png")',
-            }}
-            aria-hidden="true"
+          {/* Animated day/night landscape */}
+          <AnimatedLandscape
+            nightProgress={nightProgress}
+            className={styles.landscapeLayer}
           />
 
-          <div
-            className={styles.overlay}
-            aria-hidden="true"
-          />
+          {/* Visual overlay */}
+          <div className={styles.overlay} aria-hidden="true" />
 
           {/* Initial landing screen */}
           <header
@@ -145,10 +145,13 @@ export default function Home() {
               <button onClick={scrollToHome}>Home</button>
               <button onClick={scrollToMenu}>About</button>
               <button onClick={scrollToMenu}>Connect</button>
+
               <button
                 className={styles.themeToggle}
                 onClick={toggleTheme}
-                aria-label={`Switch to ${theme === "day" ? "night" : "day"} mode`}
+                aria-label={`Switch starting theme to ${
+                  theme === "day" ? "night" : "day"
+                }`}
               >
                 {theme === "day" ? "☾" : "☀"}
               </button>
@@ -222,7 +225,6 @@ export default function Home() {
               ↑ Back to Home
             </button>
           </section>
-
         </section>
       </div>
     </main>

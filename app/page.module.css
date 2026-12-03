@@ -19,23 +19,18 @@
   color: #f7f3df;
 }
 
-/* Landscape background */
+/* Animated landscape */
 
-.background {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-
-  background-image: url("/images/grassland-day.png");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+.landscapeLayer {
+  z-index: 0;
 }
+
+/* Visual overlay */
 
 .overlay {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 1;
   background: linear-gradient(
     90deg,
     rgba(9, 31, 30, 0.35),
@@ -44,10 +39,19 @@
   pointer-events: none;
 }
 
+.night .overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(5, 12, 35, 0.32),
+    transparent 70%
+  );
+}
+
 /* Navigation */
 
 .header {
   position: absolute;
+  z-index: 2;
   top: 0;
   left: 0;
   width: 100%;
@@ -68,6 +72,7 @@
   font-size: 19px;
   font-weight: 600;
   letter-spacing: 0.5px;
+  cursor: pointer;
 }
 
 .brandIcon {
@@ -88,6 +93,7 @@
   color: inherit;
   font-size: 13px;
   font-weight: 500;
+  cursor: pointer;
   transition: opacity 200ms ease;
 }
 
@@ -95,10 +101,34 @@
   opacity: 0.7;
 }
 
+/* Theme toggle */
+
+.themeToggle {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: inherit;
+  font-size: 21px !important;
+  cursor: pointer;
+  transition:
+    background 200ms ease,
+    transform 200ms ease;
+}
+
+.themeToggle:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+  transform: rotate(15deg);
+}
+
 /* Hero */
 
 .hero {
   position: absolute;
+  z-index: 2;
   top: 29%;
   left: 6%;
   transition: opacity 120ms linear;
@@ -134,6 +164,7 @@
 
 .scrollIndicator {
   position: absolute;
+  z-index: 2;
   bottom: 38px;
   left: 4%;
   display: flex;
@@ -144,6 +175,7 @@
   border: none;
   color: inherit;
   font-size: 13px;
+  cursor: pointer;
   transition: opacity 120ms linear;
 }
 
@@ -172,6 +204,7 @@
 
 .menuPanel {
   position: absolute;
+  z-index: 2;
   left: 5.5%;
   top: 50%;
   transform-origin: center;
@@ -230,46 +263,7 @@
   background: transparent;
   color: inherit;
   font-size: 12px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cursor {
-    animation: none;
-  }
-}
-
-
-/* Theme toggle */
-
-.themeToggle {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  color: inherit;
-  font-size: 21px;
   cursor: pointer;
-  transition:
-    background 200ms ease,
-    transform 200ms ease;
-}
-
-.themeToggle:hover {
-  background: rgba(255, 255, 255, 0.25);
-  transform: rotate(15deg);
-}
-
-/* Night theme */
-
-.night .overlay {
-  background: linear-gradient(
-    90deg,
-    rgba(5, 12, 35, 0.32),
-    transparent 70%
-  );
 }
 
 .night .menuPanel {
@@ -289,4 +283,19 @@
 
 .night .backHome {
   border-color: rgba(220, 230, 255, 0.3);
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+
+  .header,
+  .hero,
+  .scrollIndicator,
+  .menuPanel {
+    transition: none;
+  }
 }
