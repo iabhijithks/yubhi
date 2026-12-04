@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -77,8 +76,8 @@ export default function AudioController({ nightProgress = 0 }) {
           aria-pressed={isPlaying}
         >
           <span className={isPlaying ? styles.pauseIcon : styles.playIcon}>
-  {isPlaying ? "| |" : "▶"}
-</span>
+            {isPlaying ? "| |" : "▶"}
+          </span>
         </button>
 
         <div className={styles.audioInfo}>

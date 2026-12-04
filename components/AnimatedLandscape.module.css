@@ -42,16 +42,12 @@
   opacity: var(--night-progress);
 
   background:
-    radial-gradient(
-      ellipse 55% 55% at 78% 62%,
+    radial-gradient(ellipse 55% 55% at 78% 62%,
       rgba(109, 170, 255, 0.09),
-      transparent 75%
-    ),
-    radial-gradient(
-      ellipse 75% 65% at 18% 25%,
+      transparent 75%),
+    radial-gradient(ellipse 75% 65% at 18% 25%,
       rgba(100, 139, 190, 0.035),
-      transparent 100%
-    );
+      transparent 100%);
 
   mix-blend-mode: screen;
 }
@@ -64,17 +60,13 @@
   opacity: calc(1 - var(--night-progress));
 
   background:
-    radial-gradient(
-      ellipse 48% 55% at 8% 20%,
+    radial-gradient(ellipse 48% 55% at 8% 20%,
       rgba(255, 225, 160, 0.20),
       rgba(255, 225, 160, 0.08) 40%,
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 65% 45% at 25% 55%,
+      transparent 100%),
+    radial-gradient(ellipse 65% 45% at 25% 55%,
       rgba(255, 239, 195, 0.10),
-      transparent 100%
-    );
+      transparent 100%);
 
   mix-blend-mode: screen;
   animation: dayGlow 18s ease-in-out infinite alternate;
@@ -520,18 +512,18 @@
   }
 
   .butterfly,
-.butterflyWing {
-  animation: none;
-}
+  .butterflyWing {
+    animation: none;
+  }
 
-.butterfly {
-  opacity: 0;
-}
+  .butterfly {
+    opacity: 0;
+  }
 
-.shootingStar {
-  animation: none;
-  opacity: 0;
-}
+  .shootingStar {
+    animation: none;
+    opacity: 0;
+  }
 
 }
 
@@ -582,7 +574,9 @@
 }
 
 @keyframes butterflyFlight {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0;
     transform: translate(0, 0);
   }
@@ -621,12 +615,10 @@
   border-radius: 50%;
   pointer-events: none;
 
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(210, 228, 255, 0.15),
-    rgba(230, 240, 255, 0.95)
-  );
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(210, 228, 255, 0.15),
+      rgba(230, 240, 255, 0.95));
 
   box-shadow: 0 0 5px rgba(210, 230, 255, 0.5);
 
@@ -638,7 +630,9 @@
 }
 
 @keyframes shootingStar {
-  0%, 77% {
+
+  0%,
+  77% {
     opacity: 0;
     transform: translate(0, 0) rotate(25deg);
   }
@@ -648,12 +642,13 @@
   }
 
   84% {
-  opacity: .9;
-  transform: translate(300px, 140px) rotate(25deg);
-}
+    opacity: .9;
+    transform: translate(300px, 140px) rotate(25deg);
+  }
 
-86%, 100% {
-  opacity: 0;
-  transform: translate(340px, 160px) rotate(25deg);
-}
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(340px, 160px) rotate(25deg);
+  }
 }

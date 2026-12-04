@@ -48,6 +48,14 @@ export const metadata = {
     siteName: "Yūbhi",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/images/og-image.png",
+        width: 1734,
+        height: 907,
+        alt: "Yūbhi — A peaceful corner of the internet.",
+      },
+    ],
   },
 
   twitter: {
@@ -55,6 +63,7 @@ export const metadata = {
     title: "Yūbhi — A Little World Between Day and Night",
     description:
       "A quiet digital space to pause, breathe and wander.",
+    images: ["/images/og-image.png"],
   },
 
   robots: {
