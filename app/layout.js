@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import {
   Pixelify_Sans,
@@ -82,6 +83,7 @@ export default function RootLayout({ children }) {
     >
       <body>
         {children}
+        <Analytics />
       </body>
     </html>
   );
