@@ -29,7 +29,7 @@ Explore a peaceful grassland that gradually transforms from day to night, accomp
 Clone the repository:
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/iabhijithks/yubhi.git
 ```
 
 Navigate to the project directory:
