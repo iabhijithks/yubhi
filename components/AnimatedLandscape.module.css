@@ -519,34 +519,141 @@
     animation: none;
   }
 
+  .butterfly,
+.butterflyWing {
+  animation: none;
 }
 
-/* Swing animation */
+.butterfly {
+  opacity: 0;
+}
 
-.swingLayer {
+.shootingStar {
+  animation: none;
+  opacity: 0;
+}
+
+}
+
+
+/* Daytime butterflies */
+
+.dayButterflies {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  opacity: calc(1 - var(--night-progress));
+  transition: opacity 700ms ease;
 }
 
-.swingObject {
+.butterfly {
   position: absolute;
-  transform-origin: 50% 0%;
-  animation: swingMotion 4s ease-in-out infinite alternate;
+  display: block;
+  width: 24px;
+  height: 19px;
+  opacity: 0;
+  animation: butterflyFlight 18s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
-@keyframes swingMotion {
-  0% {
-    transform: rotate(-1.2deg);
+.butterfly svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.butterflyWing {
+  fill: rgba(255, 224, 157, 0.9);
+  stroke: rgba(133, 104, 66, 0.65);
+  stroke-width: 0.7;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: butterflyFlutter 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes butterflyFlutter {
+  from {
+    transform: scaleX(0.45);
   }
 
-  100% {
-    transform: rotate(1.2deg);
+  to {
+    transform: scaleX(1);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .swingObject {
-    animation: none;
+@keyframes butterflyFlight {
+  0%, 100% {
+    opacity: 0;
+    transform: translate(0, 0);
   }
+
+  12% {
+    opacity: 0.9;
+  }
+
+  30% {
+    transform: translate(35px, -20px);
+  }
+
+  50% {
+    transform: translate(65px, 5px);
+  }
+
+  70% {
+    transform: translate(30px, 25px);
+    opacity: 0.85;
+  }
+
+  88% {
+    opacity: 0.5;
+    transform: translate(-15px, -10px);
+  }
+}
+
+/* Nighttime shooting star */
+
+.shootingStar {
+  position: absolute;
+  top: 10%;
+  left: 22%;
+  width: 110px;
+  height: 2px;
+  border-radius: 50%;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(210, 228, 255, 0.15),
+    rgba(230, 240, 255, 0.95)
+  );
+
+  box-shadow: 0 0 5px rgba(210, 230, 255, 0.5);
+
+  opacity: 0;
+  transform: rotate(25deg);
+  transform-origin: right center;
+
+  animation: shootingStar 15s ease-in-out infinite;
+}
+
+@keyframes shootingStar {
+  0%, 77% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(25deg);
+  }
+
+  79% {
+    opacity: 1;
+  }
+
+  84% {
+  opacity: .9;
+  transform: translate(300px, 140px) rotate(25deg);
+}
+
+86%, 100% {
+  opacity: 0;
+  transform: translate(340px, 160px) rotate(25deg);
+}
 }

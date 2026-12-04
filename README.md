@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ✧ Yūbhi
 
-## Getting Started
+**A little world between day and night.**
 
-First, run the development server:
+Yūbhi is a calm, interactive digital landscape designed as a little corner of the internet to pause, breathe and wander.
+
+Explore a peaceful grassland that gradually transforms from day to night, accompanied by subtle environmental animations and ambient music.
+
+## ✨ Features
+
+- **Dynamic Day & Night:** A smooth, reversible transition between daytime and nighttime landscapes.
+- **Animated Environment:** Floating pollen, falling leaves, dragonflies, butterflies, fireflies and shooting stars.
+- **Ambient Music:** Separate day and night soundtracks with smooth crossfading and user-controlled volume.
+- **Interactive Experience:** Scroll-driven transitions, theme controls and subtle pointer-based parallax.
+- **Custom Loading Screen:** A gentle introduction while the landscape artwork loads.
+- **Responsive Interface:** Adapted for desktop and mobile screens.
+- **Reduced Motion Support:** Respects the user's system motion preferences.
+
+## 🛠️ Built With
+
+- Next.js
+- React
+- JavaScript
+- CSS Modules
+- HTML & CSS
+
+## 🚀 Getting Started
+
+Clone the repository:
+
+```bash
+git clone <your-repository-url>
+```
+
+Navigate to the project directory:
+
+```bash
+cd yubhi
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 📁 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+yubhi/
+├── app/
+│   ├── icon.svg
+│   ├── globals.css
+│   ├── layout.js
+│   └── page.js
+├── components/
+│   ├── AnimatedLandscape.jsx
+│   ├── AnimatedLandscape.module.css
+│   ├── AudioController.jsx
+│   └── AudioController.module.css
+├── public/
+│   ├── audio/
+│   └── images/
+├── package.json
+└── README.md
+```
 
-## Learn More
+## 🎨 Credits
 
-To learn more about Next.js, take a look at the following resources:
+- **Landscape Artwork:** Generated using Google Gemini.
+- **Background Music:** Daytime and nighttime soundtracks generated using Google Flow.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🎨 About the Project
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Yūbhi is a personal creative project exploring the intersection of frontend development, animation, sound and visual storytelling.
 
-## Deploy on Vercel
+The idea is simple: create a small digital world that feels peaceful, immersive and enjoyable to explore.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*Explore. Feel. Breathe.*

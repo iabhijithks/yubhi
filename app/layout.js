@@ -30,6 +30,28 @@ export const metadata = {
   title: "Yūbhi — A Little World Between Day and Night",
   description:
     "A little world between day and night. A quiet digital space to pause, breathe and wander.",
+
+  applicationName: "Yūbhi",
+
+  openGraph: {
+    title: "Yūbhi — A Little World Between Day and Night",
+    description:
+      "A quiet digital space to pause, breathe and wander.",
+    siteName: "Yūbhi",
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Yūbhi — A Little World Between Day and Night",
+    description:
+      "A quiet digital space to pause, breathe and wander.",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 

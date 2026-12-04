@@ -4,6 +4,14 @@
 import { useEffect, useMemo, useRef } from "react";
 import styles from "./AnimatedLandscape.module.css";
 
+const grassPositions = [
+    2, 5, 7, 15, 17, 19,
+    29, 32, 34,
+    46, 48, 53, 56,
+    67, 69, 71, 73,
+    84, 87, 89, 91, 94, 97,
+  ];
+
 export default function AnimatedLandscape({
   nightProgress = 0,
   className = "",
@@ -113,13 +121,29 @@ export default function AnimatedLandscape({
     },
   ];
 
-  const grassPositions = [
-    2, 5, 7, 15, 17, 19,
-    29, 32, 34,
-    46, 48, 53, 56,
-    67, 69, 71, 73,
-    84, 87, 89, 91, 94, 97,
-  ];
+  const butterflies = [
+  {
+    id: 1,
+    left: "35%",
+    top: "48%",
+    delay: "-4s",
+    duration: "18s",
+  },
+  {
+    id: 2,
+    left: "58%",
+    top: "57%",
+    delay: "-11s",
+    duration: "22s",
+  },
+  {
+    id: 3,
+    left: "79%",
+    top: "46%",
+    delay: "-7s",
+    duration: "20s",
+  },
+];
 
   const grassBlades = useMemo(
     () =>
@@ -310,8 +334,50 @@ export default function AnimatedLandscape({
         ))}
       </div>
 
+      <div className={styles.dayButterflies}>
+  {butterflies.map((butterfly) => (
+    <span
+      key={butterfly.id}
+      className={styles.butterfly}
+      style={{
+        left: butterfly.left,
+        top: butterfly.top,
+        animationDelay: butterfly.delay,
+        animationDuration: butterfly.duration,
+      }}
+    >
+      <svg viewBox="0 0 40 30" aria-hidden="true">
+        <path
+          className={styles.butterflyWing}
+          d="M19 14 C13 0 2 3 5 14 C8 21 15 19 19 16Z"
+        />
+        <path
+          className={styles.butterflyWing}
+          d="M21 14 C27 0 38 3 35 14 C32 21 25 19 21 16Z"
+        />
+        <path
+          className={styles.butterflyWing}
+          d="M19 16 C10 13 7 24 15 25 C18 24 19 20 19 16Z"
+        />
+        <path
+          className={styles.butterflyWing}
+          d="M21 16 C30 13 33 24 25 25 C22 24 21 20 21 16Z"
+        />
+        <path
+          d="M20 12 Q19 18 20 23"
+          fill="none"
+          stroke="#665b43"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </svg>
+    </span>
+  ))}
+</div>
+
 
       <div className={styles.nightGlow} />
+      <div className={styles.shootingStar} />
 
       <div className={styles.fireflies}>
         {fireflies.map((firefly) => (

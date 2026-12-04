@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import styles from "./page.module.css";
 import AnimatedLandscape from "@/components/AnimatedLandscape";
 import AudioController from "@/components/AudioController";
@@ -10,9 +9,46 @@ function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
 }
 
+function getThemeSnapshot() {
+  const savedTheme = localStorage.getItem("yubhi-theme");
+
+  if (savedTheme === "day" || savedTheme === "night") {
+    return savedTheme;
+  }
+
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "night"
+    : "day";
+}
+
+function getServerThemeSnapshot() {
+  return "day";
+}
+
+function subscribeToTheme(callback) {
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+  window.addEventListener("storage", callback);
+  window.addEventListener("yubhi-theme-change", callback);
+  mediaQuery.addEventListener("change", callback);
+
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("yubhi-theme-change", callback);
+    mediaQuery.removeEventListener("change", callback);
+  };
+}
+
 export default function Home() {
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [theme, setTheme] = useState("day");
+  const theme = useSyncExternalStore(
+  subscribeToTheme,
+  getThemeSnapshot,
+  getServerThemeSnapshot
+);
+
+  const [showLoader, setShowLoader] = useState(true);
+const [loaderFading, setLoaderFading] = useState(false);
 
   // Track progress through the three-stage experience.
   useEffect(() => {
@@ -37,20 +73,57 @@ export default function Home() {
     };
   }, []);
 
-  // Load the saved starting theme.
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("yubhi-theme");
 
-    if (savedTheme === "day" || savedTheme === "night") {
-      setTheme(savedTheme);
-    } else {
-      const prefersDark = window.matchMedia(
-        "(prefers-color-scheme: dark)"
-      ).matches;
+  // Preload essential landscape artwork before revealing the website.
+useEffect(() => {
+  const startTime = Date.now();
+  let fadeTimer;
+  let removeTimer;
+  let cancelled = false;
 
-      setTheme(prefersDark ? "night" : "day");
-    }
-  }, []);
+  const imagePaths = [
+    "/images/grassland-day.png",
+    "/images/grassland-night.png",
+  ];
+
+  const loadImage = (src) =>
+    new Promise((resolve) => {
+      const image = new Image();
+
+      image.onload = resolve;
+      image.onerror = () => {
+        console.warn(`Unable to load image: ${src}`);
+        resolve();
+      };
+
+      image.src = src;
+
+      if (image.complete) resolve();
+    });
+
+  Promise.all(imagePaths.map(loadImage)).then(() => {
+    if (cancelled) return;
+
+    const elapsed = Date.now() - startTime;
+    const remaining = Math.max(0, 1600 - elapsed);
+
+    fadeTimer = setTimeout(() => {
+      if (cancelled) return;
+
+      setLoaderFading(true);
+
+      removeTimer = setTimeout(() => {
+        if (!cancelled) setShowLoader(false);
+      }, 1400);
+    }, remaining);
+  });
+
+  return () => {
+    cancelled = true;
+    clearTimeout(fadeTimer);
+    clearTimeout(removeTimer);
+  };
+}, []);
 
   // Scroll progress controls the reversible day/night transition.
   const scrollBlend = clamp(scrollProgress / 2, 0, 1);
@@ -67,12 +140,12 @@ export default function Home() {
     1
   );
 
-  function toggleTheme() {
-    const newTheme = theme === "day" ? "night" : "day";
+function toggleTheme() {
+  const newTheme = theme === "day" ? "night" : "day";
 
-    setTheme(newTheme);
-    localStorage.setItem("yubhi-theme", newTheme);
-  }
+  localStorage.setItem("yubhi-theme", newTheme);
+  window.dispatchEvent(new Event("yubhi-theme-change"));
+}
 
   function scrollToHome() {
     window.scrollTo({
@@ -97,7 +170,28 @@ export default function Home() {
 
   return (
     <main className={styles.page}>
-      <div className={styles.scrollTrack}>
+  {showLoader && (
+    <div
+      className={`${styles.loadingScreen} ${
+        loaderFading ? styles.loadingScreenFading : ""
+      }`}
+      aria-live="polite"
+    >
+      <div className={styles.loadingContent}>
+        <h1>✧ Yūbhi</h1>
+
+        <p>A little world is waking up...</p>
+
+        <div className={styles.loadingDots} aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+    </div>
+  )}
+
+  <div className={styles.scrollTrack}>
         <section
           className={`${styles.scene} ${
             theme === "night" ? styles.night : ""
@@ -214,14 +308,14 @@ export default function Home() {
   <div className={styles.aboutSection}>
     <h3>About Me</h3>
     <p>
-      I'm a computer science student who loves exploring technology, building things, and learning along the way. Beyond code, I'm drawn to photography, filmmaking, music, and the little details that make life interesting.
+      I&apos;m a computer science student who loves exploring technology, building things, and learning along the way. Beyond code, I&apos;m drawn to photography, filmmaking, music, and the little details that make life interesting.
     <br></br>
 Yūbhi is a small reflection of that creative side — a quiet space to slow down, explore, and share a little piece of myself.
     </p>
   </div>
 
   <div className={styles.connectSection}>
-    <h3>Let's Connect</h3>
+    <h3>Let&apos;s Connect</h3>
 
     <div className={styles.menuLinks}>
   <a
