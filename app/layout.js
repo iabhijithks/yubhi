@@ -26,18 +26,27 @@ const dotGothic = DotGothic16({
   display: "swap",
 });
 
+
 export const metadata = {
+  metadataBase: new URL("https://yubhi.vercel.app"),
+
   title: "Yūbhi — A Little World Between Day and Night",
   description:
     "A little world between day and night. A quiet digital space to pause, breathe and wander.",
 
   applicationName: "Yūbhi",
 
+  alternates: {
+    canonical: "/",
+  },
+
   openGraph: {
     title: "Yūbhi — A Little World Between Day and Night",
     description:
       "A quiet digital space to pause, breathe and wander.",
+    url: "/",
     siteName: "Yūbhi",
+    locale: "en_US",
     type: "website",
   },
 
@@ -53,6 +62,7 @@ export const metadata = {
     follow: true,
   },
 };
+
 
 
 export default function RootLayout({ children }) {
